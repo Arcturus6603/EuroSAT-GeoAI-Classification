@@ -18,7 +18,7 @@ A GeoAI project for land cover classification using Sentinel-2 multispectral ima
 
 ### Method & Results
 1. **Random Forest Baseline**:Flattened 13*64*64 images into 53248-dim vectors,OA=82.69%.
-2. **RF Optimization(Feature Reduction):Introduced Spatial Mean Pooling(downsampled 64 × 64 to 8 × 8,832-dim features).This reduced training time from 175s to 14s and slightly imporved OA to 83.28% by removing high-frequency noise.
+2. **RF Optimization(Feature Reduction)**:Introduced Spatial Mean Pooling(downsampled 64 × 64 to 8 × 8,832-dim features).This reduced training time from 175s to 14s and slightly imporved OA to 83.28% by removing high-frequency noise.
 3. **Data Augmentation for RF**:Applied horizontal and vertical flips on the pooled features. Training data was tripled, and OA reached 85.63%(Macro-F1 = 0.8498).
  -![Feature Reduvtion and Data Augmentation](results/rf/optimized/rf_confusion_matrix_optimized.png)
 4. **Lightweight CNN**:Custom 3-layer CNN.OA=94.22%(no aug)->94.91%(data augmentation).
