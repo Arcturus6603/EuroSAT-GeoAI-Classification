@@ -17,12 +17,12 @@ A GeoAI project for land cover classification using Sentinel-2 multispectral ima
 - **Image size**: 64 × 64 pixels
 
 ### Method & Results
-1.**Random Forest Baseline**:Flattened 13*64*64 images into 53248-dim vectors,OA=82.69%.
-2.**RF Optimization(Feature Reduction):Introduced Spatial Mean Pooling(downsampled 64 × 64 to 8 × 8,832-dim features).This reduced training time from 175s to 14s and slightly imporved OA to 83.28% by removing high-frequency noise.
-3.**Data Augmentation for RF**:Applied horizontal and vertical flips on the pooled features. Training data was tripled, and OA reached 85.63%(Macro-F1 = 0.8498).
+1. **Random Forest Baseline**:Flattened 13*64*64 images into 53248-dim vectors,OA=82.69%.
+2. **RF Optimization(Feature Reduction):Introduced Spatial Mean Pooling(downsampled 64 × 64 to 8 × 8,832-dim features).This reduced training time from 175s to 14s and slightly imporved OA to 83.28% by removing high-frequency noise.
+3. **Data Augmentation for RF**:Applied horizontal and vertical flips on the pooled features. Training data was tripled, and OA reached 85.63%(Macro-F1 = 0.8498).
  -![Feature Reduvtion and Data Augmentation](results/rf/optimized/rf_confusion_matrix_optimized.png)
-4.**Lightweight CNN**:Custom 3-layer CNN.OA=94.22%(no aug)->94.91%(data augmentation).
-5.**Confusion Matrix Analysis**:
+4. **Lightweight CNN**:Custom 3-layer CNN.OA=94.22%(no aug)->94.91%(data augmentation).
+5. **Confusion Matrix Analysis**:
  - RF struggled with "Highway"(F1=0.548) due to spectral similarity.
  - CNN resolved this (F1=0.926)by extracting spectral similarity.
  - ![Confusion Matrix](results/cnn/data_aug/cnn_confusion_matrix.png)
@@ -68,12 +68,12 @@ pip install -r requirements.txt
 - **影像尺寸**：64 × 64 像素
 
 ### 方法与结果
-1.**随机森林基线**:将影像拉平为53248维向量，OA=82.69%。
-2.**随机森林优化(特征降维)**:引入空间均值池化(将64 × 64 降采样至 8 × 8，832维特征)，训练时间从175秒降至14秒，且因过滤了高频噪声，OA提升至83.28%。
-3.**随机森林数据增强**:在特征降维上引入水平与垂直翻转，样本量扩充3倍。OA达到85.63%(Macro-F1 = 0.8498)。
+1. **随机森林基线**:将影像拉平为53248维向量，OA=82.69%。
+2. **随机森林优化(特征降维)**:引入空间均值池化(将64 × 64 降采样至 8 × 8，832维特征)，训练时间从175秒降至14秒，且因过滤了高频噪声，OA提升至83.28%。
+3. **随机森林数据增强**:在特征降维上引入水平与垂直翻转，样本量扩充3倍。OA达到85.63%(Macro-F1 = 0.8498)。
 -![特征降维与数据增强](results/rf/optimized/rf_confusion_matrix_optimized.png)
-4.**轻量级CNN模型**:自定义3层卷积卷积网络，无增强OA=94.22%,加入数据增强后OA提升至94.91%。
-5.**混淆矩阵分析**:随机森林对公路(Highway)识别较差(F1=0.548)，CNN利用空间纹理特征将F1提升至0.926。
+4. **轻量级CNN模型**:自定义3层卷积卷积网络，无增强OA=94.22%,加入数据增强后OA提升至94.91%。
+5. **混淆矩阵分析**:随机森林对公路(Highway)识别较差(F1=0.548)，CNN利用空间纹理特征将F1提升至0.926。
  -![混淆矩阵分析](results/cnn/data_aug/cnn_confusion_matrix.png)
 
 ### 消融实验与方差分析
