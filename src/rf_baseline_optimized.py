@@ -183,7 +183,7 @@ plt.ylabel("True Class")
 plt.title(f"EuroSAT Random Forest Confusion Matrix(OA={acc:.4f})")
 plt.xticks(rotation=45, ha="right")
 plt.tight_layout()
-plt.savefig("../results/rf/data_aug/rf_confusion_matrix.png",dpi=150)
+plt.savefig("../results/rf/data_aug/rf_confusion_matrix_reduction.png",dpi=150)
 plt.show()
 
 
